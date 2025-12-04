@@ -1,0 +1,272 @@
+/* main.css - 通用样式表 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "微软雅黑", sans-serif;
+    background-color: #1a1a1a;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.game-container {
+    display: flex;
+    height: 100%;
+}
+
+/* 左侧场景区通用样式 */
+.scene-area {
+    flex: 4;
+    position: relative;
+    background-color: #000;
+}
+
+.scene-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 旁白对话框样式 */
+.narration-box {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    display: block;
+    z-index: 10;
+}
+
+.narration-text {
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    min-height: 80px;
+    white-space: normal;
+}
+
+/* 角色对话框（带立绘） */
+.character-box {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    border-radius: 8px;
+    max-height: 300px;
+    overflow-y: visible;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 10;
+}
+
+.character-content {
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.character-avatar {
+    width: 180px;
+    height: auto;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.character-avatar img {
+    max-height: 280px;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 6px rgba(0, 0, 0, 0.9));
+}
+
+/* 对话框通用样式 */
+.dialog-title {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dialog-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dialog-options button {
+    background-color:#463BAB;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dialog-options button:hover {
+    background-color: #e55050;
+}
+
+/* 辅助工具类 */
+.hidden {
+    display: none;
+}
+
+.permanent-hidden {
+    display: none !important;
+}
+
+.scene-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* 右侧直播区通用样式 */
+.live-area {
+    flex: 1;
+    max-width: 280px;
+    background-color: #2c2c2c;
+    display: flex;
+    flex-direction: column;
+}
+
+.live-header {
+    padding: 15px;
+    border-bottom: 1px solid #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.live-title {
+    color: #ff6b6b;
+}
+
+.comment-area {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.comment {
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: #3a3a3a;
+    border-radius: 4px;
+}
+
+.comment-user {
+    color: #4ecdc4;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.comment-input {
+    padding: 15px;
+    border-top: 1px solid #444;
+}
+
+.comment-input input {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    background-color: #444;
+    color: #fff;
+}
+
+/* 回到地图链接通用样式 */
+.map-link {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 2px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    background-color: rgba(0,0,0,0.5);
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.map-link:hover {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+/* 多场景容器样式 */
+.scene-container {
+    position: relative;
+    height: 100%;
+}
+
+/* 单个场景元素样式 */
+.scene {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* 默认显示第一个场景 */
+.scene-container #scene1 {
+    display: block;
+}
+
+/* 锚点激活时显示对应的场景 */
+.scene:target {
+    display: block;
+    z-index: 2;
+}
+
+.scene:not(:target) {
+    display: none;
+    z-index: 1;
+}
+
+/* 场景切换按钮 */
+.scene-link {
+    display: inline-block;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    width: 40px;  
+    height: 40px; 
+    background-image: url('../res/arrow.png'); 
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    transition: transform 0.3s;
+    text-decoration: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 99;
+}
+
+.scene-link:hover {
+    transform: scale(1.1); /* 悬浮轻微放大，不影响 */
+    background-color: transparent;
+}

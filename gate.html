@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纸怨——校门</title>
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- 仅保留必要样式 -->
+    <style>
+        .hidden { display: none !important; }
+        .permanent-hidden { display: none !important; }
+        .narration-box {
+            overflow-y: hidden !important;
+            max-height: none !important;
+        }
+        #scene2 .narration-box {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <a href="map.html" class="map-link">回到地图</a>
+        
+        <div class="scene-area scene-container">
+            <!-- 场景1：校门外观 -->
+            <div class="scene" id="scene1">
+                <div class="scene-content">
+                    <img src="res/buildings.jpg" alt="教学楼大门外观" class="scene-bg">
+                    <a href="#scene2" class="scene-link" onclick="hideSceneContent()"></a>
+                    
+                    <!-- 旁白对话框 -->
+                    <div class="narration-box" id="narration-box">
+                        <div class="narration-text" id="narration-content">
+                            你站在校门外，夜风卷着湿冷的尘土扑面而来，晚风萧瑟，你有些冷，后悔穿这么少就出来了，但还在直播呢，你不得不挤出笑颜，装作若无其事的样子继续和屏幕前的观众互动。
+                        </div>
+                        <div class="dialog-options" id="narration-options">
+                            <button onclick="showNarration('gate')">【观察大门】</button>
+                            <button onclick="showNarration('surroundings')">【观察周围】</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 人物对话框 -->
+                    <div class="character-box hidden" id="character-box">
+                        <div class="character-content">
+                            <div class="dialog-title">
+                                <span style="display:inline-block;width:20px;height:20px;background-color:#4ecdc4;border-radius:50%;text-align:center;line-height:20px;"></span>
+                                林晚晴（你）
+                            </div>
+                            <div class="dialog-text" id="character-dialog">
+                                （内心OS）这地方也太破了
+                            </div>
+                            <div class="dialog-options">
+                                <button onclick="showNarration('surroundings')">【观察周围】</button>
+                                <button onclick="showNarration('init')">【返回】</button>
+                            </div>
+                        </div>
+                        <div class="character-avatar">
+                            <img src="res/林晚晴.png" alt="主角立绘">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 场景2：校园内部 -->
+            <div class="scene" id="scene2">
+                <div class="scene-content">
+                    <img src="res/校园内部.png" alt="校园内部" class="scene-bg">
+                    <a href="#scene1" class="scene-link" onclick="showSceneContent()"></a>
+                    
+                    <!-- 场景2对话框-->
+                    <div class="narration-box" style="opacity: 1;">
+                        <div class="dialog-title">
+                            <span style="display:inline-block;width:20px;height:20px;background-color:#ff6b6b;border-radius:50%;text-align:center;line-height:20px;">!</span>
+                            林晚晴（你）
+                        </div>
+                
+                        <div class="narration-text">
+                            <!-- 空内容 -->
+                        </div>
+                        <div class="dialog-options">
+                            <button onclick="showScene2Message('这是文本', 2)">这是文本</button>
+                            <button onclick="showScene2Message('这是文本', 2)">这是文本</button>
+                            <button onclick="showScene2Message('这是文本', 2)">这是文本</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 直播评论区 -->
+        <div class="live-area">
+            <div class="live-header">
+                <h3 class="live-title">直播间评论区</h3>
+                <span class="viewer-count">在线人数: 18923</span>
+            </div>
+            
+            <div class="comment-area">
+                <div class="comment">
+                    <div class="comment-user">游客123</div>
+                    <div>晚晚老婆我来啦~</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">探险爱好者</div>
+                    <div>主播晚上好，晚晚今天好美！</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">胆小但爱看</div>
+                    <div>晚晚周围好黑啊，这是在哪？</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>直播标题暴露了你（doge）</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>哇塞！真人恐怖剧本杀！这么刺激？！</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>真的假的啊？大手笔啊，为了这个剧本杀还特意找了场地吗？</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>已经开始了吗？这么沉浸吗？</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>刚来，这是什么情况？晚晚要改行了？我还想看主播辣舞来着（可惜）</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>今天居然是恐怖part？期待住了</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>快进到主播被吓哭！</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>就晚晚一个人吗？还有谁啊？</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>“胆小人士不敢看了”</div>
+                </div>	
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>“晚晚别怕，怕的话躲我怀里（猥琐笑）”</div>
+                </div>
+                <div class="comment">
+                    <div class="comment-user">我是网友</div>
+                    <div>“不会是来搞噱头吧”</div>
+                </div>
+            </div>
+            
+            <div class="comment-input">
+                <input type="text" placeholder="发送你的评论...">
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="bg-audio" src="res/2790.mp3" loop autoplay></audio>
+
+    <script>
+        let isFirstVisit = true;
+        
+        const textContent = {
+            init: '你站在校门外，夜风卷着湿冷的尘土扑面而来，晚风萧瑟，你有些冷，后悔穿这么少就出来了，但还在直播呢，你不得不挤出笑颜，装作若无其事的样子继续和屏幕前的观众互动。',
+            gate: '这曾经是一扇气派的铸铁大门，现早已锈死，门轴扭曲变形，暗红的锈迹从栏杆缝隙里渗出来，有点干涸多年的血。门柱上的"XX中学"四个字模糊不清，漆皮剥落，只剩下残破的轮廓。你走上前，试着推了推，大门发出腐朽的咯吱声，像猫爪划过黑板，令你牙齿一酸。',
+            surroundings: '枯藤从墙头垂下，缠绕着断瓦残垣，像无数条黑色的手臂，缓缓蠕动。地面铺满碎玻璃与落叶，踩上去发出"咔嚓"的轻响，每一步都像惊扰了沉睡的亡魂。远处教学楼的窗户透出微光——不是灯光，而是水汽反光。其中一扇窗内，隐约有个人影伫立，长发遮面，一动不动。她没有眨眼，也没有呼吸，只是静静望着你，仿佛在等你踏入她的世界。空中飘浮着几只纸飞机，它们没有方向，只是随风旋转，缓缓坠落。你抬头望去，发现它们是从二楼教室窗口飞出的——那里，曾是陈小纸的座位。'
+        };
+        
+        const elements = {
+            narrationBox: document.getElementById('narration-box'),
+            narrationContent: document.getElementById('narration-content'),
+            narrationOptions: document.getElementById('narration-options'),
+            characterBox: document.getElementById('character-box'),
+            characterDialog: document.getElementById('character-dialog'),
+            scene1Link: document.querySelector('#scene1 .scene-link'),
+            commentArea: document.querySelector('.comment-area'),
+            bgAudio: document.getElementById('bg-audio')
+        };
+        
+        // 音频初始化
+        function initAudio() {
+            elements.bgAudio.volume = 0.5;
+            document.addEventListener('click', () => {
+                if (elements.bgAudio.paused) {
+                    elements.bgAudio.play().catch(err => {
+                        console.log('音频播放失败:', err);
+                    });
+                }
+            }, { once: true });
+        }
+        
+        // 场景1旁白控制
+        function showNarration(type) {
+            elements.characterBox.classList.add('hidden');
+            elements.narrationBox.classList.remove('hidden');
+            elements.narrationContent.textContent = textContent[type];
+            setNarrationButtons(type);
+            elements.narrationBox.style.opacity = '1';
+        }
+        
+        function showCharacterBox() {
+            elements.narrationBox.classList.add('hidden');
+            elements.characterBox.classList.remove('hidden');
+            elements.characterBox.style.opacity = '1';
+        }
+        
+        function setNarrationButtons(type) {
+            switch(type) {
+                case 'init':
+                    elements.narrationOptions.innerHTML = `
+                        <button onclick="showNarration('gate')">【观察大门】</button>
+                        <button onclick="showNarration('surroundings')">【观察周围】</button>
+                    `;
+                    break;
+                case 'gate':
+                    elements.narrationOptions.innerHTML = `
+                        <button onclick="showCharacterBox()">【继续】</button>
+                    `;
+                    break;
+                case 'surroundings':
+                    elements.narrationOptions.innerHTML = `
+                        <button onclick="showNarration('init')">【返回】</button>
+                    `;
+                    break;
+            }
+        }
+
+        // 场景2文本更新（对齐教室页面逻辑）
+        function showScene2Message(message, sceneNum) {
+            const targetScene = document.getElementById(`scene${sceneNum}`);
+            if (targetScene) {
+                const dialogText = targetScene.querySelector('.narration-text');
+                if (dialogText) {
+                    dialogText.textContent = message;
+                }
+            }
+        }
+        
+        // 场景控制
+        function hideSceneContent() {
+            elements.scene1Link.style.display = 'none';
+            isFirstVisit = false;
+        }
+        
+        function showSceneContent() {
+            elements.scene1Link.style.display = 'block';
+            showNarration('init');
+        }
+        
+        // 评论区滚动
+        function scrollCommentsToBottom() {
+            if (elements.commentArea) {
+                elements.commentArea.scrollTop = elements.commentArea.scrollHeight;
+            }
+        }
+
+        // 场景切换动画
+        function initSceneSwitch() {
+            document.querySelectorAll('.scene-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    document.querySelectorAll('.narration-box').forEach(box => {
+                        box.style.opacity = 0;
+                    });
+                    setTimeout(() => {
+                        const targetScene = document.querySelector('.scene:target');
+                        if (targetScene) {
+                            targetScene.querySelector('.narration-box').style.opacity = 1;
+                        }
+                    }, 100);
+                });
+            });
+        }
+        
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initAudio();
+            setTimeout(() => {
+                elements.narrationBox.style.opacity = '1';
+            }, 1000);
+            scrollCommentsToBottom();
+            initSceneSwitch();
+        });
+    </script>
+</body>
+</html>
